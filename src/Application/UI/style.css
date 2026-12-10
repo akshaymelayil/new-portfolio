@@ -1,0 +1,131 @@
+:root {
+    --cyber-bg: #03060c;
+    --cyber-panel: rgba(8, 15, 29, 0.78);
+    --cyber-cyan: #00f0ff;
+    --cyber-violet: #8b5cf6;
+    --cyber-emerald: #10b981;
+    --cyber-border: rgba(56, 189, 248, 0.28);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+span,
+button {
+    font-family: 'JetBrains Mono', 'Space Grotesk', monospace;
+    font-weight: 400;
+    color: #e2e8f0;
+    margin: 0;
+}
+
+.hud-title {
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.12em;
+}
+
+.cyber-btn {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.14), rgba(139, 92, 246, 0.14));
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    color: #e2e8f0;
+    padding: 10px 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(12px);
+    text-transform: uppercase;
+}
+
+.cyber-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.28), rgba(139, 92, 246, 0.28));
+    border-color: #00f0ff;
+    box-shadow: 0 0 24px rgba(0, 240, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+.cyber-btn-secondary {
+    background: rgba(10, 18, 34, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #cbd5e1;
+}
+
+.cyber-btn-secondary:hover {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+.hud-pill {
+    background: rgba(8, 15, 29, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    backdrop-filter: blur(14px);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.hud-pill:hover {
+    border-color: rgba(0, 240, 255, 0.75);
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.2);
+}
+
+.hud-pill.active {
+    background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(139, 92, 246, 0.22));
+    border-color: #00f0ff;
+    color: #00f0ff;
+}
+
+.blinking-cursor {
+    background-color: #00f0ff;
+    width: 0.75em;
+    height: 0.16em;
+    animation: 0.7s blink step-end infinite;
+}
+
+@keyframes blink {
+    from,
+    to {
+        background-color: transparent;
+    }
+    50% {
+        background-color: #00f0ff;
+    }
+}
+
+@keyframes spinSlow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.orbital-ring {
+    animation: spinSlow 6s linear infinite;
+}
+
+.interface-wrapper {
+    width: 100%;
+    padding: 24px 32px;
+    box-sizing: border-box;
+}
+
+@media only screen and (max-width: 768px) {
+    .interface-wrapper {
+        padding: 14px 16px;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    p,
+    span {
+        font-size: 11px;
+    }
+}
