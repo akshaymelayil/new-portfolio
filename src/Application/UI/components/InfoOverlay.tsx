@@ -48,7 +48,7 @@ const InfoOverlay: React.FC<InfoOverlayProps> = ({ visible }) => {
                 <div style={styles.brandCard} data-prevent-camera="true">
                     <span style={styles.liveDot} />
                     <span className="hud-title" style={styles.name}>
-                        AKSHAY MELAYIL
+                        AKSHAY M
                     </span>
                     <span style={styles.role}>// MONITOR FOCUS</span>
                 </div>
@@ -85,10 +85,10 @@ const InfoOverlay: React.FC<InfoOverlayProps> = ({ visible }) => {
                 <span style={styles.liveDot} />
                 <div>
                     <p className="hud-title" style={styles.name}>
-                        AKSHAY MELAYIL
+                        AKSHAY M
                     </p>
                     <p style={styles.role}>
-                        AI &amp; Full Stack Engineer · {time}
+                        IT Administrator · Systems &amp; Networking · {time}
                     </p>
                 </div>
             </div>

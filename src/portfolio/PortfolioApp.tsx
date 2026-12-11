@@ -3,14 +3,16 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import {
+    CERTIFICATES,
     CONTACT_INFO,
     CORE_SERVICES,
+    EDUCATION,
     EXPERIENCE_LIST,
     FEATURED_PROJECTS,
+    LANGUAGES,
     NAV_SECTIONS,
     PERSONAL_INFO,
     ProjectItem,
-    RND_TRACKS,
     SKILL_CATEGORIES,
 } from './data';
 import ProjectVisual from './components/ProjectVisual';
@@ -24,10 +26,9 @@ const PortfolioApp: React.FC = () => {
     const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
     const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
     const [terminalOpen, setTerminalOpen] = useState(false);
-    const [copiedEmail, setCopiedEmail] = useState(false);
+    const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
     const [pointerGlow, setPointerGlow] = useState({ x: 50, y: 30 });
 
-    // Contact form state
     const [formState, setFormState] = useState({
         name: '',
         email: '',
@@ -41,7 +42,6 @@ const PortfolioApp: React.FC = () => {
         window.self !== window.top &&
         window.innerWidth <= 1460;
 
-    // Initialize buttery-smooth Lenis scrolling + GSAP hero entrance
     useEffect(() => {
         const lenis = new Lenis({
             duration: 1.15,
@@ -83,7 +83,6 @@ const PortfolioApp: React.FC = () => {
         };
     }, []);
 
-    // Track active section with IntersectionObserver
     useEffect(() => {
         const sections = NAV_SECTIONS.map((s) => document.getElementById(s.id)).filter(
             Boolean
@@ -97,14 +96,13 @@ const PortfolioApp: React.FC = () => {
                     }
                 }
             },
-            { threshold: 0.3 }
+            { threshold: 0.25 }
         );
 
         sections.forEach((sec) => observer.observe(sec));
         return () => observer.disconnect();
     }, []);
 
-    // Forward mouse/keyboard events to parent 3D scene for camera focus & audio
     useEffect(() => {
         const onMouseMove = (e: MouseEvent) => {
             setPointerGlow({
@@ -151,10 +149,10 @@ const PortfolioApp: React.FC = () => {
         }
     };
 
-    const handleCopyEmail = () => {
-        navigator.clipboard?.writeText(CONTACT_INFO.email);
-        setCopiedEmail(true);
-        setTimeout(() => setCopiedEmail(false), 2200);
+    const handleCopy = (field: 'email' | 'phone', val: string) => {
+        navigator.clipboard?.writeText(val);
+        setCopiedField(field);
+        setTimeout(() => setCopiedField(null), 2200);
     };
 
     const handleFormSubmit = async (e: React.FormEvent) => {
@@ -184,7 +182,6 @@ const PortfolioApp: React.FC = () => {
 
     return (
         <div style={{ position: 'relative', minHeight: '100vh', overflowX: 'hidden' }}>
-            {/* Dynamic Cyber Grid & Interactive Pointer Glow */}
             <div className="cyber-grid-bg" />
             <div
                 style={{
@@ -196,7 +193,6 @@ const PortfolioApp: React.FC = () => {
                 }}
             />
 
-            {/* Top Laser Scroll Progress */}
             <div
                 style={{
                     position: 'fixed',
@@ -247,7 +243,7 @@ const PortfolioApp: React.FC = () => {
                         className="nav-pill"
                         style={{ border: '1px solid rgba(56, 189, 248, 0.35)', color: '#7dd3fc' }}
                         onClick={() => setTerminalOpen(true)}
-                        title="Open Neural Command Terminal (Ctrl+K)"
+                        title="Open Admin Command Terminal (Ctrl+K)"
                     >
                         &gt;_ CMD
                     </button>
@@ -288,7 +284,7 @@ const PortfolioApp: React.FC = () => {
                         </h2>
 
                         <p className="hero-stagger font-mono" style={styles.specLine}>
-                            SPECIALISATION:{' '}
+                            FOCUS:{' '}
                             <span style={{ color: '#00f0ff' }}>{PERSONAL_INFO.specialisation}</span>
                         </p>
 
@@ -308,7 +304,7 @@ const PortfolioApp: React.FC = () => {
                                 download="Akshay_Melayil_Resume.pdf"
                                 className="btn-outline"
                             >
-                                Download Resume ↓
+                                Download CV ↓
                             </a>
                             <button
                                 className="btn-outline"
@@ -320,9 +316,9 @@ const PortfolioApp: React.FC = () => {
 
                         <div className="hero-stagger" style={styles.telemetryStrip}>
                             {[
-                                ['CORE STACK', 'Python · Django · FastAPI'],
-                                ['AI / VISION', 'TensorFlow · OpenCV · ML'],
-                                ['INFRA / CLOUD', 'Docker · K8s · AWS'],
+                                ['SYSADMIN', 'Windows 10/11 · Server · Linux'],
+                                ['NETWORKING', 'TCP/IP · DNS · DHCP · LAN/WAN'],
+                                ['WEB & SQL', 'Django · PostgreSQL · MySQL'],
                             ].map(([label, val]) => (
                                 <div key={label} style={styles.telemetryChip}>
                                     <span className="font-mono" style={{ fontSize: 10, color: '#64748b' }}>
@@ -336,36 +332,42 @@ const PortfolioApp: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Futuristic Cybernetic HUD Portrait Frame */}
+                    {/* Futuristic Blended Cybernetic Portrait */}
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.94 }}
+                        initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                         style={styles.portraitOuter as any}
                     >
+                        <div style={styles.portraitAura} />
                         <div className="portrait-ring-cw" style={styles.orbitRingA} />
                         <div className="portrait-ring-ccw" style={styles.orbitRingB} />
 
-                        <div className="glass-panel" style={styles.portraitCard}>
+                        <div style={styles.portraitCard}>
                             <div style={styles.portraitFrame}>
                                 <img
                                     src={PERSONAL_INFO.photo}
-                                    alt="Akshay Melayil"
+                                    alt="Akshay M — IT Administrator"
                                     style={styles.portraitImg}
                                 />
+                                <div style={styles.portraitBlendOverlay} />
                                 <div className="scan-beam" style={styles.scanLine} />
+                                <span style={styles.cornerTL} />
+                                <span style={styles.cornerTR} />
+                                <span style={styles.cornerBL} />
+                                <span style={styles.cornerBR} />
                             </div>
                             <div style={styles.portraitMeta}>
                                 <div>
-                                    <p className="font-display" style={{ fontSize: 13, fontWeight: 700 }}>
-                                        AKSHAY MELAYIL
+                                    <p className="font-display" style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.08em' }}>
+                                        AKSHAY M // IT ADMIN
                                     </p>
                                     <p className="font-mono" style={{ fontSize: 11, color: '#38bdf8' }}>
-                                        KERALA, INDIA // UTC+05:30
+                                        MALAPPURAM, KERALA // UTC+05:30
                                     </p>
                                 </div>
                                 <span className="font-mono" style={styles.onlineBadge}>
-                                    ONLINE
+                                    ● ONLINE
                                 </span>
                             </div>
                         </div>
@@ -373,10 +375,10 @@ const PortfolioApp: React.FC = () => {
                 </div>
             </section>
 
-            {/* 02. ABOUT & R&D SECTION */}
+            {/* 02. ABOUT, EDUCATION & CERTIFICATES */}
             <section id="about" className="section-shell">
-                <span className="section-kicker">02 // ABOUT &amp; R&amp;D LAB</span>
-                <h2 className="section-heading">Engineering Intelligence at Scale</h2>
+                <span className="section-kicker">02 // PROFILE · EDUCATION · CERTIFICATES</span>
+                <h2 className="section-heading">Reliable Infrastructure &amp; Systems Operations</h2>
 
                 <div className="two-col-grid" style={{ marginTop: 28 }}>
                     <motion.div
@@ -386,61 +388,103 @@ const PortfolioApp: React.FC = () => {
                     >
                         <div>
                             <p className="font-mono" style={{ fontSize: 11.5, color: '#00f0ff', marginBottom: 10 }}>
-                                PROFESSIONAL PROFILE
+                                PROFESSIONAL SUMMARY
                             </p>
-                            <p style={{ fontSize: 16, lineHeight: 1.75, color: '#cbd5e1', marginBottom: 16 }}>
+                            <p style={{ fontSize: 15.5, lineHeight: 1.75, color: '#cbd5e1', marginBottom: 18 }}>
                                 {PERSONAL_INFO.intro}
                             </p>
-                            <p style={{ fontSize: 14.5, lineHeight: 1.7, color: '#94a3b8' }}>
-                                From managing academic IT infrastructure and automating campus workflows at{' '}
-                                <span style={{ color: '#f8fafc', fontWeight: 600 }}>
-                                    MTM College of Arts, Science &amp; Commerce
-                                </span>{' '}
-                                to engineering computer vision and predictive analytics platforms, I bridge resilient backend systems with modern interactive interfaces.
-                            </p>
+
+                            {/* Education Block */}
+                            <div style={styles.eduBox}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+                                    <span className="font-mono" style={{ fontSize: 10.5, color: '#a855f7' }}>
+                                        EDUCATION
+                                    </span>
+                                    <span className="font-mono" style={{ fontSize: 11, color: '#00f0ff' }}>
+                                        {EDUCATION.period}
+                                    </span>
+                                </div>
+                                <p style={{ fontSize: 15, fontWeight: 700, color: '#f8fafc' }}>
+                                    {EDUCATION.degree}
+                                </p>
+                                <p style={{ fontSize: 13.5, color: '#94a3b8', marginTop: 2 }}>
+                                    {EDUCATION.institution}
+                                </p>
+                            </div>
+
+                            {/* Languages */}
+                            <div style={{ marginTop: 16 }}>
+                                <p className="font-mono" style={{ fontSize: 10.5, color: '#64748b', marginBottom: 8 }}>
+                                    LANGUAGES
+                                </p>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                                    {LANGUAGES.map((lang) => (
+                                        <span key={lang} className="font-mono" style={styles.tagPill}>
+                                            {lang}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
 
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
                             <div style={styles.statBox}>
                                 <span className="font-display" style={styles.statNum}>
-                                    4+
+                                    530+
                                 </span>
                                 <span className="font-mono" style={styles.statLabel}>
-                                    FLAGSHIP AI &amp; WEB SYSTEMS
+                                    USER ACCOUNTS MANAGED
                                 </span>
                             </div>
                             <div style={styles.statBox}>
                                 <span className="font-display" style={styles.statNum}>
-                                    20+
+                                    99%
                                 </span>
                                 <span className="font-mono" style={styles.statLabel}>
-                                    CORE STACK TECHNOLOGIES
+                                    WEB UPTIME (+25% SPEED)
+                                </span>
+                            </div>
+                            <div style={styles.statBox}>
+                                <span className="font-display" style={styles.statNum}>
+                                    500+
+                                </span>
+                                <span className="font-mono" style={styles.statLabel}>
+                                    STUDENTS &amp; 30+ FACULTY
+                                </span>
+                            </div>
+                            <div style={styles.statBox}>
+                                <span className="font-display" style={styles.statNum}>
+                                    -35%
+                                </span>
+                                <span className="font-mono" style={styles.statLabel}>
+                                    RECURRING IT INCIDENTS
                                 </span>
                             </div>
                         </div>
                     </motion.div>
 
+                    {/* Certificates Panel */}
                     <div className="glass-panel" style={{ padding: 28 }}>
                         <p className="font-mono" style={{ fontSize: 11.5, color: '#a855f7', marginBottom: 14 }}>
-                            RESEARCH &amp; DEVELOPMENT FOCUS
+                            VERIFIED CERTIFICATES ({CERTIFICATES.length})
                         </p>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                            {RND_TRACKS.map((track) => (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+                            {CERTIFICATES.map((cert) => (
                                 <motion.div
-                                    key={track.code}
+                                    key={cert.code}
                                     whileHover={{ x: 6 }}
                                     style={styles.rndRow as any}
                                 >
-                                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
                                         <span style={{ fontWeight: 600, fontSize: 14, color: '#f1f5f9' }}>
-                                            {track.title}
+                                            {cert.name}
                                         </span>
-                                        <span className="font-mono" style={{ fontSize: 10.5, color: '#00f0ff' }}>
-                                            {track.code}
+                                        <span className="font-mono" style={{ fontSize: 10.5, color: '#00f0ff', whiteSpace: 'nowrap' }}>
+                                            {cert.code}
                                         </span>
                                     </div>
-                                    <p style={{ fontSize: 12.5, color: '#94a3b8', lineHeight: 1.5 }}>
-                                        {track.detail}
+                                    <p className="font-mono" style={{ fontSize: 11.5, color: '#94a3b8', marginTop: 3 }}>
+                                        Issued by {cert.issuer}
                                     </p>
                                 </motion.div>
                             ))}
@@ -461,21 +505,21 @@ const PortfolioApp: React.FC = () => {
                             key={exp.id}
                             initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true, amount: 0.25 }}
+                            viewport={{ once: true, amount: 0.2 }}
                             transition={{ duration: 0.5, delay: idx * 0.12 }}
                             style={styles.timelineRow as any}
                         >
                             <div style={styles.timelineNode} />
-                            <div className="glass-panel" style={{ padding: 26, flex: 1 }}>
+                            <div className="glass-panel" style={{ padding: 28, flex: 1 }}>
                                 <div style={styles.expHeader}>
                                     <div>
-                                        <span className="font-mono" style={{ fontSize: 11, color: '#00f0ff' }}>
-                                            {exp.period} &nbsp;•&nbsp; {exp.status}
+                                        <span className="font-mono" style={{ fontSize: 11.5, color: '#00f0ff' }}>
+                                            {exp.period} &nbsp;|&nbsp; {exp.location} &nbsp;•&nbsp; {exp.status}
                                         </span>
-                                        <h3 className="font-display" style={{ fontSize: 20, marginTop: 4 }}>
+                                        <h3 className="font-display" style={{ fontSize: 22, marginTop: 6 }}>
                                             {exp.role}
                                         </h3>
-                                        <p style={{ fontSize: 14.5, color: '#a855f7', fontWeight: 600, marginTop: 2 }}>
+                                        <p style={{ fontSize: 15, color: '#a855f7', fontWeight: 600, marginTop: 2 }}>
                                             {exp.organization}
                                         </p>
                                     </div>
@@ -490,7 +534,7 @@ const PortfolioApp: React.FC = () => {
                                     ))}
                                 </ul>
 
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 18 }}>
                                     {exp.stack.map((tech) => (
                                         <span key={tech} className="font-mono" style={styles.tagPill}>
                                             {tech}
@@ -507,8 +551,8 @@ const PortfolioApp: React.FC = () => {
             <section id="skills" className="section-shell">
                 <span className="section-kicker">04 // TECHNICAL MATRIX</span>
                 <h2 className="section-heading">Interactive Technical Stack</h2>
-                <p style={{ color: '#94a3b8', fontSize: 14.5, maxWidth: 640, marginBottom: 22 }}>
-                    Filter by engineering domain or select any technology module to inspect its role in my architecture.
+                <p style={{ color: '#94a3b8', fontSize: 14.5, maxWidth: 660, marginBottom: 22 }}>
+                    Filter across systems administration, networking, hardware, web development, databases, and operational tooling.
                 </p>
 
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 26 }}>
@@ -530,7 +574,7 @@ const PortfolioApp: React.FC = () => {
                 {selectedSkill && (
                     <div className="glass-panel" style={styles.skillBanner}>
                         <span className="font-mono" style={{ fontSize: 12.5, color: '#00f0ff' }}>
-                            SELECTED MODULE: <strong>{selectedSkill}</strong> — Active across production &amp; R&amp;D pipelines.
+                            SELECTED MODULE: <strong>{selectedSkill}</strong> — Verified across institutional IT operations &amp; project deployments.
                         </span>
                         <button
                             className="font-mono"
@@ -599,7 +643,7 @@ const PortfolioApp: React.FC = () => {
             {/* 05. CORE SERVICES SECTION */}
             <section id="services" className="section-shell">
                 <span className="section-kicker">05 // CORE CAPABILITIES</span>
-                <h2 className="section-heading">Engineering Services</h2>
+                <h2 className="section-heading">IT &amp; Engineering Services</h2>
 
                 <div className="four-col-grid" style={{ marginTop: 26 }}>
                     {CORE_SERVICES.map((svc) => (
@@ -630,10 +674,10 @@ const PortfolioApp: React.FC = () => {
 
             {/* 06. FEATURED PROJECTS SECTION */}
             <section id="projects" className="section-shell">
-                <span className="section-kicker">06 // FEATURED DEPLOYMENTS</span>
-                <h2 className="section-heading">Featured Projects</h2>
+                <span className="section-kicker">06 // PROJECT PORTFOLIO</span>
+                <h2 className="section-heading">Featured Projects ({FEATURED_PROJECTS.length})</h2>
                 <p style={{ color: '#94a3b8', fontSize: 14.5, maxWidth: 660, marginBottom: 28 }}>
-                    Select any project to inspect its system architecture and technical pipeline.
+                    Select any project to inspect its architecture and implementation highlights.
                 </p>
 
                 <div className="two-col-grid">
@@ -648,15 +692,15 @@ const PortfolioApp: React.FC = () => {
                             <ProjectVisual type={proj.visualType} accent={proj.accent} />
 
                             <div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                    <span className="font-mono" style={{ fontSize: 11.5, color: proj.accent }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                                    <span className="font-mono" style={{ fontSize: 11, color: proj.accent }}>
                                         PROJECT {proj.num} // {proj.subtitle.toUpperCase()}
                                     </span>
-                                    <span className="font-mono" style={{ fontSize: 11, color: '#94a3b8' }}>
+                                    <span className="font-mono" style={{ fontSize: 11, color: '#94a3b8', whiteSpace: 'nowrap' }}>
                                         INSPECT ↗
                                     </span>
                                 </div>
-                                <h3 className="font-display" style={{ fontSize: 20, marginTop: 6 }}>
+                                <h3 className="font-display" style={{ fontSize: 18, marginTop: 6, lineHeight: 1.35 }}>
                                     {proj.title}
                                 </h3>
                                 <p style={{ fontSize: 14, color: '#94a3b8', lineHeight: 1.6, marginTop: 8 }}>
@@ -682,7 +726,7 @@ const PortfolioApp: React.FC = () => {
                 <h2 className="section-heading">Contact &amp; Resume</h2>
 
                 <div className="two-col-grid" style={{ marginTop: 26 }}>
-                    <div className="glass-panel" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 16 }}>
+                    <div className="glass-panel" style={{ padding: 28, display: 'flex', flexDirection: 'column', gap: 14 }}>
                         <p className="font-mono" style={{ fontSize: 11.5, color: '#00f0ff' }}>
                             DIRECT TELEMETRY CHANNELS
                         </p>
@@ -692,8 +736,28 @@ const PortfolioApp: React.FC = () => {
                                 <span className="font-mono" style={styles.contactLabel}>EMAIL</span>
                                 <p style={styles.contactVal}>{CONTACT_INFO.email}</p>
                             </div>
-                            <button className="btn-outline" style={{ padding: '7px 12px', fontSize: 10.5 }} onClick={handleCopyEmail}>
-                                {copiedEmail ? 'Copied ✓' : 'Copy'}
+                            <button
+                                className="btn-outline"
+                                style={{ padding: '7px 12px', fontSize: 10.5 }}
+                                onClick={() => handleCopy('email', CONTACT_INFO.email)}
+                            >
+                                {copiedField === 'email' ? 'Copied ✓' : 'Copy'}
+                            </button>
+                        </div>
+
+                        <div style={styles.contactCard}>
+                            <div>
+                                <span className="font-mono" style={styles.contactLabel}>PHONE</span>
+                                <a href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`} style={{ ...styles.contactVal, textDecoration: 'none', display: 'block' }}>
+                                    {CONTACT_INFO.phone}
+                                </a>
+                            </div>
+                            <button
+                                className="btn-outline"
+                                style={{ padding: '7px 12px', fontSize: 10.5 }}
+                                onClick={() => handleCopy('phone', CONTACT_INFO.phone)}
+                            >
+                                {copiedField === 'phone' ? 'Copied ✓' : 'Copy'}
                             </button>
                         </div>
 
@@ -729,7 +793,7 @@ const PortfolioApp: React.FC = () => {
                                 <p style={{ fontSize: 13.5, fontWeight: 600, marginTop: 4 }}>{CONTACT_INFO.location}</p>
                             </div>
                             <div style={styles.statBox}>
-                                <span className="font-mono" style={styles.contactLabel}>AVAILABILITY</span>
+                                <span className="font-mono" style={styles.contactLabel}>STATUS</span>
                                 <p style={{ fontSize: 13.5, fontWeight: 600, color: '#10b981', marginTop: 4 }}>
                                     {CONTACT_INFO.availability}
                                 </p>
@@ -742,7 +806,7 @@ const PortfolioApp: React.FC = () => {
                             className="btn-primary"
                             style={{ justifyContent: 'center', marginTop: 6 }}
                         >
-                            Download Resume (PDF) ↓
+                            Download CV (PDF) ↓
                         </a>
                     </div>
 
@@ -767,15 +831,15 @@ const PortfolioApp: React.FC = () => {
                             style={styles.formInput}
                         />
                         <input
-                            placeholder="Company / Organization (Optional)"
+                            placeholder="Organization / Institution (Optional)"
                             value={formState.company}
                             onChange={(e) => setFormState({ ...formState, company: e.target.value })}
                             style={styles.formInput}
                         />
                         <textarea
                             required
-                            rows={4}
-                            placeholder="Project details, role inquiry, or message..."
+                            rows={5}
+                            placeholder="Role inquiry, infrastructure project, or message..."
                             value={formState.message}
                             onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                             style={{ ...styles.formInput, resize: 'vertical' }}
@@ -815,7 +879,7 @@ const PortfolioApp: React.FC = () => {
             {/* Footer */}
             <footer style={styles.footer}>
                 <p className="font-mono" style={{ fontSize: 11.5, color: '#64748b' }}>
-                    © {new Date().getFullYear()} AKSHAY MELAYIL • ENGINEERED WITH THREE.JS, REACT, FRAMER MOTION, GSAP &amp; LENIS
+                    © {new Date().getFullYear()} AKSHAY M • IT ADMINISTRATOR • MALAPPURAM, KERALA, INDIA
                 </p>
             </footer>
 
@@ -843,7 +907,7 @@ const PortfolioApp: React.FC = () => {
 
                         <ProjectVisual type={activeProject.visualType} accent={activeProject.accent} />
 
-                        <h3 className="font-display" style={{ fontSize: 22, marginTop: 18 }}>
+                        <h3 className="font-display" style={{ fontSize: 20, marginTop: 18 }}>
                             {activeProject.title}
                         </h3>
                         <p style={{ fontSize: 14.5, color: '#cbd5e1', marginTop: 8, lineHeight: 1.65 }}>
@@ -873,7 +937,6 @@ const PortfolioApp: React.FC = () => {
                 </div>
             )}
 
-            {/* Interactive Neural Command Terminal */}
             <CommandTerminal
                 open={terminalOpen}
                 onClose={() => setTerminalOpen(false)}
@@ -908,13 +971,13 @@ const styles: { [key: string]: React.CSSProperties } = {
         marginBottom: 10,
     },
     heroTitle: {
-        fontSize: 'clamp(34px, 5.2vw, 60px)',
+        fontSize: 'clamp(36px, 5.4vw, 62px)',
         fontWeight: 900,
         lineHeight: 1.08,
         marginBottom: 10,
     },
     heroSubtitle: {
-        fontSize: 'clamp(17px, 2.2vw, 23px)',
+        fontSize: 'clamp(18px, 2.4vw, 25px)',
         fontWeight: 600,
         color: '#e2e8f0',
         marginBottom: 10,
@@ -925,7 +988,7 @@ const styles: { [key: string]: React.CSSProperties } = {
         marginBottom: 16,
     },
     heroIntro: {
-        fontSize: 16,
+        fontSize: 15.5,
         lineHeight: 1.7,
         color: '#cbd5e1',
         maxWidth: 600,
@@ -956,59 +1019,133 @@ const styles: { [key: string]: React.CSSProperties } = {
         display: 'flex',
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 18,
+        padding: 12,
+    },
+    portraitAura: {
+        position: 'absolute',
+        width: '94%',
+        height: '86%',
+        borderRadius: '50%',
+        background:
+            'radial-gradient(circle at 60% 45%, rgba(0, 240, 255, 0.16), rgba(139, 92, 246, 0.14) 48%, transparent 74%)',
+        filter: 'blur(28px)',
+        pointerEvents: 'none',
     },
     orbitRingA: {
         position: 'absolute',
-        width: '92%',
+        width: '88%',
         aspectRatio: '1 / 1',
         borderRadius: '50%',
-        border: '1px dashed rgba(0, 240, 255, 0.3)',
+        border: '1px dashed rgba(0, 240, 255, 0.22)',
         pointerEvents: 'none',
     },
     orbitRingB: {
         position: 'absolute',
-        width: '104%',
+        width: '100%',
         aspectRatio: '1 / 1',
         borderRadius: '50%',
         border: '1px solid transparent',
-        borderTopColor: 'rgba(139, 92, 246, 0.5)',
-        borderBottomColor: 'rgba(0, 240, 255, 0.5)',
+        borderTopColor: 'rgba(139, 92, 246, 0.4)',
+        borderBottomColor: 'rgba(0, 240, 255, 0.4)',
         pointerEvents: 'none',
     },
     portraitCard: {
         position: 'relative',
         width: '100%',
-        maxWidth: 330,
-        padding: 14,
+        maxWidth: 460,
+        padding: 0,
+        background: 'transparent',
     },
     portraitFrame: {
         position: 'relative',
-        borderRadius: 12,
+        borderRadius: 20,
         overflow: 'hidden',
-        border: '1px solid rgba(0, 240, 255, 0.35)',
-        aspectRatio: '4 / 5',
-        background: '#081122',
+        aspectRatio: '16 / 11',
+        background: '#03060c',
     },
     portraitImg: {
         width: '100%',
         height: '100%',
         objectFit: 'cover',
+        objectPosition: '66% 24%',
         display: 'block',
+        filter: 'contrast(1.06) saturate(0.88) brightness(0.86)',
+        WebkitMaskImage:
+            'radial-gradient(ellipse 88% 84% at 58% 46%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.62) 76%, rgba(0,0,0,0) 100%)',
+        maskImage:
+            'radial-gradient(ellipse 88% 84% at 58% 46%, rgba(0,0,0,1) 52%, rgba(0,0,0,0.62) 76%, rgba(0,0,0,0) 100%)',
+    },
+    portraitBlendOverlay: {
+        position: 'absolute',
+        inset: 0,
+        background:
+            'radial-gradient(ellipse at 64% 42%, transparent 32%, rgba(3, 6, 12, 0.68) 82%, #03060c 100%), linear-gradient(180deg, rgba(0, 240, 255, 0.09) 0%, rgba(139, 92, 246, 0.05) 48%, rgba(3, 6, 12, 0.92) 100%)',
+        pointerEvents: 'none',
+    },
+    cornerTL: {
+        position: 'absolute',
+        top: 10,
+        left: 10,
+        width: 18,
+        height: 18,
+        borderTop: '2px solid rgba(0, 240, 255, 0.65)',
+        borderLeft: '2px solid rgba(0, 240, 255, 0.65)',
+        borderTopLeftRadius: 6,
+        pointerEvents: 'none',
+    },
+    cornerTR: {
+        position: 'absolute',
+        top: 10,
+        right: 10,
+        width: 18,
+        height: 18,
+        borderTop: '2px solid rgba(139, 92, 246, 0.65)',
+        borderRight: '2px solid rgba(139, 92, 246, 0.65)',
+        borderTopRightRadius: 6,
+        pointerEvents: 'none',
+    },
+    cornerBL: {
+        position: 'absolute',
+        bottom: 10,
+        left: 10,
+        width: 18,
+        height: 18,
+        borderBottom: '2px solid rgba(139, 92, 246, 0.65)',
+        borderLeft: '2px solid rgba(139, 92, 246, 0.65)',
+        borderBottomLeftRadius: 6,
+        pointerEvents: 'none',
+    },
+    cornerBR: {
+        position: 'absolute',
+        bottom: 10,
+        right: 10,
+        width: 18,
+        height: 18,
+        borderBottom: '2px solid rgba(0, 240, 255, 0.65)',
+        borderRight: '2px solid rgba(0, 240, 255, 0.65)',
+        borderBottomRightRadius: 6,
+        pointerEvents: 'none',
     },
     scanLine: {
         position: 'absolute',
         left: 0,
         right: 0,
-        height: 44,
-        background: 'linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.2), transparent)',
+        height: 40,
+        background: 'linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.14), transparent)',
         pointerEvents: 'none',
     },
     portraitMeta: {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        marginTop: 12,
+        marginTop: -12,
+        padding: '10px 14px',
+        background: 'rgba(8, 15, 29, 0.78)',
+        border: '1px solid rgba(56, 189, 248, 0.24)',
+        backdropFilter: 'blur(14px)',
+        borderRadius: 12,
+        position: 'relative',
+        zIndex: 3,
     },
     onlineBadge: {
         fontSize: 10.5,
@@ -1017,6 +1154,12 @@ const styles: { [key: string]: React.CSSProperties } = {
         border: '1px solid rgba(16, 185, 129, 0.35)',
         padding: '3px 9px',
         borderRadius: 999,
+    },
+    eduBox: {
+        background: 'rgba(5, 11, 22, 0.72)',
+        border: '1px solid rgba(139, 92, 246, 0.28)',
+        borderRadius: 12,
+        padding: 14,
     },
     statBox: {
         background: 'rgba(5, 11, 22, 0.72)',
@@ -1155,7 +1298,7 @@ const styles: { [key: string]: React.CSSProperties } = {
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        padding: '12px 14px',
+        padding: '11px 14px',
         borderRadius: 10,
         background: 'rgba(5, 11, 22, 0.72)',
         border: '1px solid rgba(56, 189, 248, 0.2)',
@@ -1166,7 +1309,7 @@ const styles: { [key: string]: React.CSSProperties } = {
         display: 'block',
     },
     contactVal: {
-        fontSize: 14,
+        fontSize: 13.5,
         color: '#f1f5f9',
         fontWeight: 600,
         marginTop: 2,

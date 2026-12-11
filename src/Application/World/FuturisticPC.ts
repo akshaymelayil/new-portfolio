@@ -812,17 +812,17 @@ export default class FuturisticPC {
 
         ctx.fillStyle = '#00f0ff';
         ctx.font = 'bold 22px monospace';
-        ctx.fillText('AKSHAY-RIG // NEURAL-X4', 22, 38);
+        ctx.fillText('AKSHAY-SYS // IT-ADMIN', 22, 38);
 
         const cpuTemp = Math.round(33 + Math.sin(t * 0.9) * 2);
         const gpuTemp = Math.round(41 + Math.cos(t * 0.7) * 2);
         ctx.fillStyle = '#e2e8f0';
-        ctx.font = 'bold 26px monospace';
-        ctx.fillText(`CPU ${cpuTemp}°C   GPU ${gpuTemp}°C`, 22, 82);
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText(`CPU ${cpuTemp}°C  UPTIME 99.0%`, 22, 82);
 
         ctx.fillStyle = '#10b981';
         ctx.font = '18px monospace';
-        ctx.fillText('AI PIPELINE: ACTIVE  |  64GB DDR5', 22, 114);
+        ctx.fillText('LAN/WAN: ONLINE | 530+ USERS', 22, 114);
 
         // Live animated telemetry waveform
         ctx.beginPath();

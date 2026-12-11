@@ -3,9 +3,16 @@ export interface ExperienceItem {
     role: string;
     organization: string;
     period: string;
+    location: string;
     status: string;
     highlights: string[];
     stack: string[];
+}
+
+export interface EducationItem {
+    degree: string;
+    institution: string;
+    period: string;
 }
 
 export interface SkillCategory {
@@ -32,239 +39,298 @@ export interface ProjectItem {
     architecture: string[];
     stack: string[];
     accent: string;
-    visualType: 'attendance' | 'college' | 'finance' | 'academic';
+    visualType:
+        | 'college'
+        | 'attendance'
+        | 'finance'
+        | 'academic'
+        | 'furniture'
+        | 'portfolio';
 }
 
 export const PERSONAL_INFO = {
-    name: 'Akshay Melayil',
-    title: 'Software Engineer | Full Stack Developer',
-    specialisation: 'Backend Engineering, AI & Automation',
-    location: 'Kerala, India',
-    availability: 'Open to opportunities – Remote / Global',
-    intro: 'AI-driven software engineer specialising in backend development, intelligent automation, academic infrastructure, cloud platforms and scalable digital systems.',
+    name: 'Akshay M',
+    fullName: 'Akshay M',
+    title: 'IT Administrator',
+    specialisation: 'Windows Systems · Networking · Infrastructure & Web',
+    location: 'Malappuram, Kerala, India',
+    availability: 'Open to opportunities – IT Operations & Systems',
+    intro: 'IT Administrator with hands-on experience managing Windows systems, user accounts, networks, website administration, and technical support in an educational institution. Skilled in Windows administration, LAN/WAN troubleshooting, hardware support, SQL reporting, and system maintenance.',
     photo: './images/akshay-profile.jpg',
     resumeUrl: './Akshay_Melayil_Resume.pdf',
 };
+
+export const EDUCATION: EducationItem = {
+    degree: 'B.Tech in Computer Science Engineering',
+    institution: 'APJ Abdul Kalam Technological University',
+    period: '2020 – 2024',
+};
+
+export const LANGUAGES = ['English', 'Malayalam', 'Tamil', 'Hindi'];
+
+export const CERTIFICATES = [
+    { name: 'Google IT Support', issuer: 'Google', code: 'CERT // 01' },
+    { name: 'Microsoft Windows Administration', issuer: 'Microsoft', code: 'CERT // 02' },
+    { name: 'Cisco Networking Basics', issuer: 'Cisco', code: 'CERT // 03' },
+    { name: 'Cisco Introduction to Cybersecurity', issuer: 'Cisco', code: 'CERT // 04' },
+    { name: 'Linux Essentials', issuer: 'LPI / Cisco', code: 'CERT // 05' },
+    { name: 'Microsoft Azure Fundamentals (AZ-900)', issuer: 'Microsoft', code: 'CERT // 06' },
+];
 
 export const EXPERIENCE_LIST: ExperienceItem[] = [
     {
         id: 'mtm-it-admin',
         role: 'IT Administrator',
-        organization: 'MTM College of Arts, Science & Commerce',
+        organization: 'MTM College of Arts & Science',
         period: '2025 – Present',
+        location: 'Malappuram, Kerala',
         status: 'ACTIVE NODE',
         highlights: [
-            'Infrastructure management',
-            'Academic technology systems',
-            'Digital workflow automation',
-            'IT operations and system administration',
+            'Supported IT infrastructure for 500+ students and 30+ faculty members.',
+            'Maintained 40+ desktops, laptops, and peripherals, reducing downtime through preventive maintenance.',
+            'Managed 530+ user accounts and access permissions across institutional systems.',
+            'Installed and configured Windows operating systems, applications, and drivers on 50+ systems.',
+            'Configured campus LAN, internet connectivity, routers, and switches serving multiple departments.',
+            'Resolved 30–50 technical support requests per month, achieving rapid issue resolution.',
+            'Performed scheduled backups, software patching, and antivirus updates to maintain system security.',
+            'Managed the institutional website with 99% uptime and improved response time by 25%.',
+            'Generated SQL-based academic reports for administrative departments.',
+            'Conducted user training sessions that reduced recurring support requests by 30%.',
+            'Implemented preventive maintenance practices that reduced recurring IT incidents by 35%.',
         ],
-        stack: ['Python', 'Django', 'PostgreSQL', 'Linux', 'Docker', 'Automation'],
-    },
-    {
-        id: 'zoople-training',
-        role: 'Python / Django Training',
-        organization: 'Zoople Technologies',
-        period: '2024 – 2025',
-        status: 'COMPLETED',
-        highlights: [
-            'Backend development',
-            'Django application development',
-            'Database management',
+        stack: [
+            'Windows Server',
+            'Windows 10/11',
+            'LAN/WAN',
+            'TCP/IP · DNS · DHCP',
+            'SQL Reporting',
+            'Backup & Patching',
         ],
-        stack: ['Python', 'Django', 'PostgreSQL', 'REST APIs', 'Git'],
     },
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
     {
-        category: 'Backend',
-        code: 'SYS.CORE',
+        category: 'System Administration',
+        code: 'SYS.ADMIN',
         accent: '#00f0ff',
-        items: ['Python', 'Django', 'FastAPI', 'Node.js'],
+        items: [
+            'User Account Management',
+            'Group Policy',
+            'System Backup & Recovery',
+            'Software Deployment',
+        ],
+    },
+    {
+        category: 'Operating Systems',
+        code: 'OS.KERNEL',
+        accent: '#38bdf8',
+        items: ['Windows 10/11', 'Windows Server', 'Ubuntu Linux'],
+    },
+    {
+        category: 'Networking',
+        code: 'NET.CORE',
+        accent: '#8b5cf6',
+        items: [
+            'TCP/IP',
+            'DNS',
+            'DHCP',
+            'LAN/WAN',
+            'Router Configuration',
+            'Switch Configuration',
+            'VPN',
+            'Firewall Basics',
+        ],
+    },
+    {
+        category: 'Hardware',
+        code: 'HW.OPS',
+        accent: '#10b981',
+        items: [
+            'Desktop Troubleshooting',
+            'Printer Support',
+            'Laptop Repair',
+            'BIOS Configuration',
+            'CCTV Support',
+        ],
+    },
+    {
+        category: 'Web',
+        code: 'WEB.DEV',
+        accent: '#06b6d4',
+        items: ['Django', 'HTML', 'CSS', 'Bootstrap'],
     },
     {
         category: 'Database',
-        code: 'DATA.STORE',
-        accent: '#38bdf8',
-        items: ['PostgreSQL', 'Redis'],
-    },
-    {
-        category: 'AI & ML',
-        code: 'NEURAL.AI',
-        accent: '#a855f7',
-        items: ['TensorFlow', 'Scikit-learn', 'OpenCV'],
-    },
-    {
-        category: 'Frontend',
-        code: 'UI.CLIENT',
-        accent: '#10b981',
-        items: ['React', 'Next.js', 'TypeScript'],
-    },
-    {
-        category: 'Styling',
-        code: 'UI.STYLE',
-        accent: '#06b6d4',
-        items: ['Tailwind CSS'],
-    },
-    {
-        category: 'Animation',
-        code: 'MOTION.FX',
+        code: 'DATA.SQL',
         accent: '#c084fc',
-        items: ['Framer Motion', 'GSAP', 'Lenis'],
+        items: ['MySQL', 'PostgreSQL', 'SQL'],
     },
     {
-        category: 'Cloud & DevOps',
-        code: 'INFRA.OPS',
-        accent: '#3b82f6',
-        items: ['AWS', 'Docker', 'Kubernetes', 'CI/CD'],
-    },
-    {
-        category: 'Other',
-        code: 'ASYNC.RTC',
+        category: 'Tools',
+        code: 'TOOL.KIT',
         accent: '#f59e0b',
-        items: ['Celery', 'WebRTC'],
+        items: [
+            'Git',
+            'GitHub',
+            'VS Code',
+            'XAMPP',
+            'Microsoft Office',
+            'AnyDesk',
+            'TeamViewer',
+        ],
     },
 ];
 
 export const CORE_SERVICES: ServiceItem[] = [
     {
-        id: 'fullstack',
+        id: 'sys-admin',
         code: 'SVC // 01',
-        title: 'Full Stack Development',
-        description: 'Production-ready web applications engineered with modern React/Next.js frontends and resilient Python/Node backends.',
-        metrics: 'End-to-End Architecture',
+        title: 'Systems & IT Administration',
+        description:
+            'Windows 10/11 & Windows Server administration, Group Policy, 530+ user account lifecycle, scheduled backups, antivirus & patching.',
+        metrics: '99% Infra Reliability',
     },
     {
-        id: 'ai-eng',
+        id: 'networking',
         code: 'SVC // 02',
-        title: 'AI Engineering',
-        description: 'Computer vision, predictive analytics and intelligent automation pipelines built with OpenCV, TensorFlow and Scikit-learn.',
-        metrics: 'Vision & Predictive ML',
+        title: 'Networking & Security',
+        description:
+            'Campus LAN/WAN architecture, router & switch configuration, TCP/IP, DNS, DHCP, VPN connectivity, and firewall baseline protection.',
+        metrics: 'Multi-Dept LAN/WAN',
     },
     {
-        id: 'cloud-devops',
+        id: 'hardware-support',
         code: 'SVC // 03',
-        title: 'Cloud & DevOps',
-        description: 'Deployment, containerisation and infrastructure management across AWS, Docker, Kubernetes and automated CI/CD.',
-        metrics: 'Containerised & Scalable',
+        title: 'Hardware & Technical Support',
+        description:
+            'Preventive maintenance across desktops, laptops, printers, BIOS configuration, and CCTV systems with rapid ticket resolution.',
+        metrics: '-35% Incident Rate',
     },
     {
-        id: 'backend-auto',
+        id: 'web-sql',
         code: 'SVC // 04',
-        title: 'Backend Automation',
-        description: 'Workflow automation and academic management systems powered by Django, FastAPI, Celery task queues and PostgreSQL.',
-        metrics: 'Zero-Friction Workflows',
+        title: 'Web & Database Management',
+        description:
+            'Institutional website operations, Django platforms, MySQL/PostgreSQL administration, and automated SQL reporting for departments.',
+        metrics: '+25% Faster Response',
     },
 ];
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
     {
         num: '01',
-        id: 'ai-attendance',
-        title: 'AI Attendance Monitoring',
-        subtitle: 'Computer Vision & Biometric Pipeline',
+        id: 'royal-college-cms',
+        title: 'Royal College of Engineering – College Management System',
+        subtitle: 'Django Academic Platform & RBAC',
         description:
-            'Facial recognition attendance system using Python, OpenCV, Django and PostgreSQL.',
+            'Developed a Django-based academic management platform with student records, attendance workflows, role-based access and PostgreSQL integration.',
         architecture: [
-            'Real-time camera frame ingestion & face detection via OpenCV',
-            'Automated facial embedding comparison with confidence thresholding',
-            'Django REST API recording timestamped logs into PostgreSQL',
-            'Admin dashboard with live attendance heatmaps & CSV export',
+            'Role-based access control separating Admin, Faculty and Student portals',
+            'Structured student records and automated attendance tracking workflows',
+            'PostgreSQL relational schema designed for academic integrity and reporting',
+            'Clean Django backend views and administrative management tools',
         ],
-        stack: ['Python', 'OpenCV', 'Django', 'PostgreSQL'],
-        accent: '#00f0ff',
-        visualType: 'attendance',
-    },
-    {
-        num: '02',
-        id: 'college-infra',
-        title: 'College Management Infrastructure',
-        subtitle: 'Enterprise Academic Operations Platform',
-        description:
-            'Academic management platform with administrative workflows and role-based access.',
-        architecture: [
-            'Granular RBAC separating Admin, Faculty, Staff and Student portals',
-            'Asynchronous report generation & notification queues via Celery',
-            'PostgreSQL schema optimised for multi-department academic records',
-            'Dockerised multi-service deployment for predictable campus uptime',
-        ],
-        stack: ['Django', 'PostgreSQL', 'Celery', 'Docker'],
+        stack: ['Django', 'PostgreSQL', 'Python', 'RBAC'],
         accent: '#8b5cf6',
         visualType: 'college',
     },
     {
-        num: '03',
-        id: 'ai-finance',
-        title: 'AI Finance Manager',
-        subtitle: 'Predictive Analytics & Financial Intelligence',
+        num: '02',
+        id: 'identifeye',
+        title: 'IdentifEye – AI-Powered Face Recognition Attendance System',
+        subtitle: '95% Accuracy Computer Vision Pipeline',
         description:
-            'Personal finance management with predictive analytics and automated financial insights.',
+            'Built an automated attendance application using Python, OpenCV, Dlib and MySQL, achieving 95% facial recognition accuracy.',
         architecture: [
-            'Time-series expense forecasting & anomaly detection in Scikit-learn',
-            'Automated transaction categorisation & budget burn-rate alerts',
-            'Interactive React analytics UI backed by PostgreSQL aggregations',
-            'Real-time monthly cashflow projections and savings recommendations',
+            'Real-time camera capture & face landmark extraction via OpenCV and Dlib',
+            '95% facial recognition accuracy under campus lighting conditions',
+            'Automated timestamped attendance logging stored in MySQL',
+            'Eliminates manual roll calls and proxy attendance',
         ],
-        stack: ['Python', 'Scikit-learn', 'React', 'PostgreSQL'],
+        stack: ['Python', 'OpenCV', 'Dlib', 'MySQL'],
+        accent: '#00f0ff',
+        visualType: 'attendance',
+    },
+    {
+        num: '03',
+        id: 'realtime-expense-tracker',
+        title: 'Real-Time Expense Tracker – IT Company',
+        subtitle: 'Cross-Platform Windows & Android',
+        description:
+            'Developed a cross-platform expense management application for Windows and Android, supporting expense tracking, financial records and reporting.',
+        architecture: [
+            'Unified tracking experience across Windows desktop and Android mobile',
+            'Categorised daily expense logs and structured financial records',
+            'Automated summary reports for clear budget visibility',
+            'Built for fast data entry and real-time balance updates',
+        ],
+        stack: ['Windows', 'Android', 'SQL', 'Reporting'],
         accent: '#10b981',
         visualType: 'finance',
     },
     {
         num: '04',
-        id: 'digital-academic',
-        title: 'Digital Academic Systems',
-        subtitle: 'Workflow & Document Infrastructure',
+        id: 'college-admission',
+        title: 'College Admission Management System',
+        subtitle: 'Applicant Records & Admissions Workflow',
         description:
-            'Educational workflow automation and document management infrastructure.',
+            'Developed an admission management platform to streamline student applications, applicant records and administrative workflows.',
         architecture: [
-            'Type-safe TypeScript frontend paired with Django REST Framework',
-            'Automated approval routing, digital archiving and audit trails',
-            'Structured academic document indexing and rapid search filtering',
-            'Streamlined campus administration replacing manual paperwork',
+            'Centralised student application intake and document status tracking',
+            'Verified applicant records searchable by department and intake cycle',
+            'Streamlined approval stages reducing administrative paperwork',
+            'SQL-backed exportable admission lists for college staff',
         ],
-        stack: ['Python', 'Django REST', 'TypeScript'],
+        stack: ['Django', 'SQL', 'HTML', 'Bootstrap'],
         accent: '#38bdf8',
         visualType: 'academic',
     },
-];
-
-export const RND_TRACKS = [
     {
-        code: 'R&D // 01',
-        title: 'AI-assisted academic systems',
-        detail: 'Intelligent campus tooling combining computer vision, NLP helpers and automated institutional workflows.',
+        num: '05',
+        id: 'furniture-website',
+        title: 'Furniture Company Website',
+        subtitle: 'Responsive Product Showcase & Enquiries',
+        description:
+            'Designed and developed a responsive business website showcasing furniture products, company information and customer enquiries.',
+        architecture: [
+            'Responsive multi-device layout built with HTML, CSS and Bootstrap',
+            'Clean product catalogue highlighting craftsmanship and categories',
+            'Integrated customer enquiry flow and company profile pages',
+            'Optimised asset loading and mobile-friendly navigation',
+        ],
+        stack: ['HTML', 'CSS', 'Bootstrap', 'Responsive UI'],
+        accent: '#f59e0b',
+        visualType: 'furniture',
     },
     {
-        code: 'R&D // 02',
-        title: 'Backend automation pipelines',
-        detail: 'Event-driven task orchestration with FastAPI, Django, Celery and Redis to eliminate repetitive manual operations.',
-    },
-    {
-        code: 'R&D // 03',
-        title: 'Smart dashboard infrastructure',
-        detail: 'High-clarity real-time telemetry interfaces built with React, Next.js, TypeScript and WebRTC.',
-    },
-    {
-        code: 'R&D // 04',
-        title: 'Predictive analytics engines',
-        detail: 'Forecasting and anomaly-detection models powered by TensorFlow and Scikit-learn.',
-    },
-    {
-        code: 'R&D // 05',
-        title: 'Scalable database architectures',
-        detail: 'High-throughput relational & caching topologies on PostgreSQL, Redis, Docker and Kubernetes.',
+        num: '06',
+        id: 'portfolio-websites',
+        title: 'Portfolio Websites',
+        subtitle: 'Interactive 3D & Animated Web Experiences',
+        description:
+            'Designed and developed modern, responsive portfolio websites with interactive interfaces, animations and project showcases.',
+        architecture: [
+            'Interactive 3D WebGL workstation & smooth scroll-choreographed sections',
+            'High-contrast futuristic UI paired with GSAP, Framer Motion and Lenis',
+            'Responsive project inspection modals and direct resume delivery',
+            'Performance-tuned asset delivery across desktop and mobile viewports',
+        ],
+        stack: ['React', 'Three.js', 'GSAP', 'Lenis'],
+        accent: '#00f0ff',
+        visualType: 'portfolio',
     },
 ];
 
 export const CONTACT_INFO = {
     email: 'akshaymelayil@gmail.com',
+    phone: '+91 9947791583',
     github: 'https://github.com/akshaymelayil',
     githubLabel: 'github.com/akshaymelayil',
     linkedin: 'https://www.linkedin.com/in/akshay-m-452297211/',
-    linkedinLabel: 'akshay-m-452297211',
-    location: 'Kerala, India',
-    availability: 'Remote / Global',
+    linkedinLabel: 'akshay-melayil-linkedin',
+    location: 'Malappuram, Kerala, India',
+    availability: 'Open to Opportunities',
 };
 
 export const NAV_SECTIONS = [

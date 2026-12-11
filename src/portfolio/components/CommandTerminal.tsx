@@ -9,12 +9,13 @@ interface CommandTerminalProps {
 }
 
 const COMMANDS = [
-    { cmd: 'whoami', desc: 'View Akshay Melayil identity' },
-    { cmd: 'experience', desc: 'Jump to career timeline' },
-    { cmd: 'skills', desc: 'Jump to interactive tech stack' },
-    { cmd: 'services', desc: 'Jump to core engineering services' },
-    { cmd: 'projects', desc: 'Jump to featured project showcase' },
-    { cmd: 'contact', desc: 'Jump to contact & resume' },
+    { cmd: 'whoami', desc: 'View Akshay M identity & role' },
+    { cmd: 'about', desc: 'View Education, Certificates & Languages' },
+    { cmd: 'experience', desc: 'Jump to IT Administrator timeline' },
+    { cmd: 'skills', desc: 'Jump to interactive IT & Web stack' },
+    { cmd: 'services', desc: 'Jump to core IT services' },
+    { cmd: 'projects', desc: 'Jump to 6 featured projects' },
+    { cmd: 'contact', desc: 'Jump to phone, email & resume' },
     { cmd: 'resume', desc: 'Download Akshay_Melayil_Resume.pdf' },
 ];
 
@@ -25,7 +26,7 @@ const CommandTerminal: React.FC<CommandTerminalProps> = ({
 }) => {
     const [input, setInput] = useState('');
     const [output, setOutput] = useState<string[]>([
-        'AKSHAY.OS NEURAL SHELL v4.0 — Type a command or select a module below.',
+        'AKSHAY.OS ADMIN SHELL v4.0 — Type a command or select a module below.',
     ]);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -52,7 +53,7 @@ const CommandTerminal: React.FC<CommandTerminalProps> = ({
                 `> ${cmd}`,
                 `${PERSONAL_INFO.name} — ${PERSONAL_INFO.title}`,
                 `Focus: ${PERSONAL_INFO.specialisation} | ${PERSONAL_INFO.location}`,
-                `Status: ${PERSONAL_INFO.availability}`,
+                `Contact: ${CONTACT_INFO.email} | ${CONTACT_INFO.phone}`,
             ]);
             setInput('');
             return;
@@ -81,7 +82,7 @@ const CommandTerminal: React.FC<CommandTerminalProps> = ({
         setOutput((prev) => [
             ...prev,
             `> ${cmd}`,
-            `Unknown command "${cmd}". Try: whoami, experience, skills, services, projects, contact, resume`,
+            `Unknown command "${cmd}". Try: whoami, about, experience, skills, services, projects, contact, resume`,
         ]);
         setInput('');
     };
@@ -98,7 +99,7 @@ const CommandTerminal: React.FC<CommandTerminalProps> = ({
             >
                 <div style={styles.header}>
                     <span className="font-mono" style={{ fontSize: 12, color: '#00f0ff' }}>
-                        AKSHAY.OS // NEURAL COMMAND PALETTE
+                        AKSHAY.OS // ADMIN COMMAND PALETTE
                     </span>
                     <button style={styles.closeBtn} onClick={onClose}>
                         ESC
@@ -121,13 +122,13 @@ const CommandTerminal: React.FC<CommandTerminalProps> = ({
                     style={styles.inputRow}
                 >
                     <span className="font-mono" style={{ color: '#00f0ff', fontSize: 13 }}>
-                        akshay@neural:~$
+                        akshay@sysadmin:~$
                     </span>
                     <input
                         ref={inputRef}
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
-                        placeholder="Type command (projects, skills, resume, whoami)..."
+                        placeholder="Type command (whoami, projects, skills, resume)..."
                         className="font-mono"
                         style={styles.input}
                     />

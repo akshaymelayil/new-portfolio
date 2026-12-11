@@ -105,7 +105,7 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                                 AKSHAY.OS v4.0
                             </p>
                             <p style={styles.brandSub}>
-                                MELAYIL NEURAL WORKSTATION // KERALA, IN
+                                IT ADMINISTRATOR WORKSTATION // MALAPPURAM, IN
                             </p>
                         </div>
                     </div>
@@ -121,7 +121,7 @@ const LoadingScreen: React.FC<LoadingProps> = () => {
                                 &gt; INITIALIZING QUANTUM WORKSTATION...
                             </p>
                             <p style={styles.monoMuted}>
-                                CPU: NEURAL-X4 LIQUID COOLED &nbsp;|&nbsp; GPU: RTX AI-CORE
+                                SYS: WINDOWS SERVER &amp; LINUX &nbsp;|&nbsp; NET: LAN/WAN · SQL · DJANGO
                             </p>
                             <p style={styles.monoMuted}>
                                 MODULES LOADED: {loaded} / {toLoad || '--'}

@@ -1,107 +1,204 @@
 %PDF-1.4
 1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
-2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
-3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
-4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
-5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
-6 0 obj << /Length 2705 >> stream
+2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >> endobj
+4 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+7 0 obj << /Length 3207 >> stream
 BT
-/F2 18 Tf
-1 0 0 1 48 760 Tm
-(AKSHAY MELAYIL) Tj
-/F2 12 Tf
-1 0 0 1 48 738 Tm
-(Software Engineer | Full Stack Developer) Tj
-/F1 10 Tf
-1 0 0 1 48 722 Tm
-(Specialisation: Backend Engineering, AI & Automation) Tj
-/F1 10 Tf
-1 0 0 1 48 708 Tm
-(Kerala, India  |  Open to opportunities - Remote / Global) Tj
+/F2 17 Tf
+1 0 0 1 44 760 Tm
+(AKSHAY M) Tj
+/F2 11.5 Tf
+1 0 0 1 44 741 Tm
+(IT Administrator) Tj
 /F1 9.5 Tf
-1 0 0 1 48 694 Tm
-(Email: akshaymelayil@gmail.com  |  GitHub: github.com/akshaymelayil) Tj
+1 0 0 1 44 726 Tm
+(akshaymelayil@gmail.com  |  +91 9947791583  |  Malappuram, Kerala, India) Tj
 /F1 9.5 Tf
-1 0 0 1 48 680 Tm
-(LinkedIn: linkedin.com/in/akshay-m-452297211) Tj
-/F2 12 Tf
-1 0 0 1 48 660 Tm
-(PROFILE) Tj
-/F1 10 Tf
-1 0 0 1 48 645 Tm
-(AI-driven software engineer specialising in backend development, intelligent automation,) Tj
-/F1 10 Tf
-1 0 0 1 48 632 Tm
-(academic infrastructure, cloud platforms and scalable digital systems.) Tj
-/F2 12 Tf
-1 0 0 1 48 612 Tm
-(PROFESSIONAL EXPERIENCE) Tj
-/F2 10.5 Tf
-1 0 0 1 48 597 Tm
-(IT Administrator — MTM College of Arts, Science & Commerce \(2025 - Present\)) Tj
+1 0 0 1 44 713 Tm
+(GitHub: github.com/akshaymelayil  |  LinkedIn: akshay-melayil-linkedin) Tj
+/F2 11 Tf
+1 0 0 1 44 695 Tm
+(SUMMARY) Tj
+/F1 9.3 Tf
+1 0 0 1 44 681 Tm
+(IT Administrator with hands-on experience managing Windows systems, user accounts, networks,) Tj
+/F1 9.3 Tf
+1 0 0 1 44 669 Tm
+(website administration, and technical support in an educational institution. Skilled in Windows) Tj
+/F1 9.3 Tf
+1 0 0 1 44 657 Tm
+(administration, LAN/WAN troubleshooting, hardware support, SQL reporting, and system maintenance.) Tj
+/F2 11 Tf
+1 0 0 1 44 640 Tm
+(EDUCATION) Tj
+/F2 9.5 Tf
+1 0 0 1 44 626 Tm
+(APJ Abdul Kalam Technological University — B.Tech in Computer Science Engineering \(2020 - 2024\)) Tj
+/F2 11 Tf
+1 0 0 1 44 609 Tm
+(EXPERIENCE) Tj
+/F2 10 Tf
+1 0 0 1 44 595 Tm
+(MTM College of Arts & Science — IT Administrator \(2025 - Present | Malappuram, Kerala\)) Tj
+/F1 9 Tf
+1 0 0 1 44 581 Tm
+(  * Supported IT infrastructure for 500+ students and 30+ faculty members.) Tj
+/F1 9 Tf
+1 0 0 1 44 569 Tm
+(  * Maintained 40+ desktops, laptops, and peripherals, reducing downtime via preventive maintenance.) Tj
+/F1 9 Tf
+1 0 0 1 44 557 Tm
+(  * Managed 530+ user accounts and access permissions across institutional systems.) Tj
+/F1 9 Tf
+1 0 0 1 44 545 Tm
+(  * Installed and configured Windows operating systems, applications, and drivers on 50+ systems.) Tj
+/F1 9 Tf
+1 0 0 1 44 533 Tm
+(  * Configured campus LAN, internet connectivity, routers, and switches serving multiple departments.) Tj
+/F1 9 Tf
+1 0 0 1 44 521 Tm
+(  * Resolved 30-50 technical support requests per month, achieving rapid issue resolution.) Tj
+/F1 9 Tf
+1 0 0 1 44 509 Tm
+(  * Performed scheduled backups, software patching, and antivirus updates to maintain system security.) Tj
+/F1 9 Tf
+1 0 0 1 44 497 Tm
+(  * Managed the institutional website with 99% uptime and improved response time by 25%.) Tj
+/F1 9 Tf
+1 0 0 1 44 485 Tm
+(  * Generated SQL-based academic reports for administrative departments.) Tj
+/F1 9 Tf
+1 0 0 1 44 473 Tm
+(  * Conducted user training sessions that reduced recurring support requests by 30%.) Tj
+/F1 9 Tf
+1 0 0 1 44 461 Tm
+(  * Implemented preventive maintenance practices that reduced recurring IT incidents by 35%.) Tj
+/F2 11 Tf
+1 0 0 1 44 444 Tm
+(SKILLS) Tj
+/F1 8.8 Tf
+1 0 0 1 44 430 Tm
+(  * System Administration: User Account Management, Group Policy, System Backup & Recovery, Software Deployment) Tj
+/F1 8.8 Tf
+1 0 0 1 44 418 Tm
+(  * Operating Systems: Windows 10/11, Windows Server, Ubuntu Linux) Tj
+/F1 8.8 Tf
+1 0 0 1 44 406 Tm
+(  * Hardware: Desktop Troubleshooting, Printer Support, Laptop Repair, BIOS Configuration, CCTV Support) Tj
+/F1 8.8 Tf
+1 0 0 1 44 394 Tm
+(  * Networking: TCP/IP, DNS, DHCP, LAN/WAN, Router & Switch Configuration, VPN, Firewall Basics) Tj
+/F1 8.8 Tf
+1 0 0 1 44 382 Tm
+(  * Web & Database: Django, HTML, CSS, Bootstrap | MySQL, PostgreSQL, SQL) Tj
+/F1 8.8 Tf
+1 0 0 1 44 370 Tm
+(  * Tools: Git, GitHub, VS Code, XAMPP, Microsoft Office, AnyDesk, TeamViewer) Tj
+ET
+endstream endobj
+8 0 obj << /Length 2249 >> stream
+BT
+/F2 11 Tf
+1 0 0 1 44 760 Tm
+(LANGUAGES) Tj
 /F1 9.5 Tf
-1 0 0 1 48 583 Tm
-(  * Infrastructure management & IT operations and system administration) Tj
-/F1 9.5 Tf
-1 0 0 1 48 570 Tm
-(  * Academic technology systems & Digital workflow automation) Tj
-/F2 10.5 Tf
-1 0 0 1 48 554 Tm
-(Python / Django Training — Zoople Technologies \(2024 - 2025\)) Tj
-/F1 9.5 Tf
-1 0 0 1 48 540 Tm
-(  * Backend development, Django application development & Database management) Tj
-/F2 12 Tf
-1 0 0 1 48 520 Tm
-(TECHNICAL SKILLS) Tj
-/F1 9.5 Tf
-1 0 0 1 48 505 Tm
-(  * Backend: Python, Django, FastAPI, Node.js   |   Database: PostgreSQL, Redis) Tj
-/F1 9.5 Tf
-1 0 0 1 48 492 Tm
-(  * AI & ML: TensorFlow, Scikit-learn, OpenCV   |   Other: Celery, WebRTC) Tj
-/F1 9.5 Tf
-1 0 0 1 48 479 Tm
-(  * Frontend & Motion: React, Next.js, TypeScript, Tailwind CSS, Framer Motion, GSAP, Lenis) Tj
-/F1 9.5 Tf
-1 0 0 1 48 466 Tm
-(  * Cloud & DevOps: AWS, Docker, Kubernetes, CI/CD) Tj
-/F2 12 Tf
-1 0 0 1 48 446 Tm
-(FEATURED PROJECTS) Tj
-/F1 9.5 Tf
-1 0 0 1 48 431 Tm
-(  01. AI Attendance Monitoring — Facial recognition system \(Python, OpenCV, Django, PostgreSQL\)) Tj
-/F1 9.5 Tf
-1 0 0 1 48 418 Tm
-(  02. College Management Infrastructure — RBAC & admin workflows \(Django, PostgreSQL, Celery, Docker\)) Tj
-/F1 9.5 Tf
-1 0 0 1 48 405 Tm
-(  03. AI Finance Manager — Predictive analytics & insights \(Python, Scikit-learn, React, PostgreSQL\)) Tj
-/F1 9.5 Tf
-1 0 0 1 48 392 Tm
-(  04. Digital Academic Systems — Workflow & document automation \(Python, Django REST, TypeScript\)) Tj
-/F2 12 Tf
-1 0 0 1 48 372 Tm
-(RESEARCH & DEVELOPMENT) Tj
-/F1 9.5 Tf
-1 0 0 1 48 357 Tm
-(  AI-assisted academic systems | Backend automation pipelines | Smart dashboard infrastructure) Tj
-/F1 9.5 Tf
-1 0 0 1 48 344 Tm
-(  Predictive analytics engines | Scalable database architectures) Tj
+1 0 0 1 44 746 Tm
+(  English  |  Malayalam  |  Tamil  |  Hindi) Tj
+/F2 11 Tf
+1 0 0 1 44 726 Tm
+(PROJECTS) Tj
+/F2 9.8 Tf
+1 0 0 1 44 711 Tm
+(Royal College of Engineering - College Management System) Tj
+/F1 9 Tf
+1 0 0 1 44 699 Tm
+(  Developed a Django-based academic management platform with student records, attendance workflows,) Tj
+/F1 9 Tf
+1 0 0 1 44 688 Tm
+(  role-based access and PostgreSQL integration.) Tj
+/F2 9.8 Tf
+1 0 0 1 44 673 Tm
+(IdentifEye - AI-Powered Face Recognition Attendance System) Tj
+/F1 9 Tf
+1 0 0 1 44 661 Tm
+(  Built an automated attendance application using Python, OpenCV, Dlib and MySQL,) Tj
+/F1 9 Tf
+1 0 0 1 44 650 Tm
+(  achieving 95% facial recognition accuracy.) Tj
+/F2 9.8 Tf
+1 0 0 1 44 635 Tm
+(Real-Time Expense Tracker - IT Company) Tj
+/F1 9 Tf
+1 0 0 1 44 623 Tm
+(  Developed a cross-platform expense management application for Windows and Android,) Tj
+/F1 9 Tf
+1 0 0 1 44 612 Tm
+(  supporting expense tracking, financial records and reporting.) Tj
+/F2 9.8 Tf
+1 0 0 1 44 597 Tm
+(College Admission Management System) Tj
+/F1 9 Tf
+1 0 0 1 44 585 Tm
+(  Developed an admission management platform to streamline student applications, applicant records) Tj
+/F1 9 Tf
+1 0 0 1 44 574 Tm
+(  and administrative workflows.) Tj
+/F2 9.8 Tf
+1 0 0 1 44 559 Tm
+(Furniture Company Website) Tj
+/F1 9 Tf
+1 0 0 1 44 547 Tm
+(  Designed and developed a responsive business website showcasing furniture products, company) Tj
+/F1 9 Tf
+1 0 0 1 44 536 Tm
+(  information and customer enquiries.) Tj
+/F2 9.8 Tf
+1 0 0 1 44 521 Tm
+(Portfolio Websites) Tj
+/F1 9 Tf
+1 0 0 1 44 509 Tm
+(  Designed and developed modern, responsive portfolio websites with interactive interfaces,) Tj
+/F1 9 Tf
+1 0 0 1 44 498 Tm
+(  animations and project showcases.) Tj
+/F2 11 Tf
+1 0 0 1 44 478 Tm
+(CERTIFICATES) Tj
+/F1 9.3 Tf
+1 0 0 1 44 464 Tm
+(  * Google IT Support) Tj
+/F1 9.3 Tf
+1 0 0 1 44 452 Tm
+(  * Microsoft Windows Administration) Tj
+/F1 9.3 Tf
+1 0 0 1 44 440 Tm
+(  * Cisco Networking Basics) Tj
+/F1 9.3 Tf
+1 0 0 1 44 428 Tm
+(  * Cisco Introduction to Cybersecurity) Tj
+/F1 9.3 Tf
+1 0 0 1 44 416 Tm
+(  * Linux Essentials) Tj
+/F1 9.3 Tf
+1 0 0 1 44 404 Tm
+(  * Microsoft Azure Fundamentals \(AZ-900\)) Tj
 ET
 endstream endobj
 xref
-0 7
+0 9
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000115 00000 n 
-0000000251 00000 n 
-0000000321 00000 n 
-0000000396 00000 n 
-trailer << /Size 7 /Root 1 0 R >>
+0000000121 00000 n 
+0000000257 00000 n 
+0000000393 00000 n 
+0000000463 00000 n 
+0000000538 00000 n 
+0000003797 00000 n 
+trailer << /Size 9 /Root 1 0 R >>
 startxref
-3153
+6098
 %%EOF
